@@ -14,6 +14,7 @@ Hands-on labs for Windows Server, Active Directory, networking, Linux and Azure,
 | 03 | [Wireshark](03-wireshark/) | Capturing and reading DHCP, DNS, TCP and TLS traffic, HTTP vs HTTPS, display filter cheat sheet | 🚧 Home-network captures done, AD lab captures next |
 | 04 | [Linux](04-linux/) | Users, permissions, services, SSH | 🗓️ Planned |
 | 05 | [Azure notes](05-azure-notes/) | Entra ID, VMs, virtual networks | 🗓️ Planned |
+| 06 | [Branch monitoring](06-branch-monitoring/) | Real deployment (anonymized): Uptime Kuma on one PC, Python CSV import, 2 monitors per branch (gateway + RM server over VPN) to pinpoint the cause | 🚧 Running, collecting 1 week of results |
 | - | [scripts](scripts/) | PowerShell automation used in the labs | ✅ |
 
 ## Highlights so far
