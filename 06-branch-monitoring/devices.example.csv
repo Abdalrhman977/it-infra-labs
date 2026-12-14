@@ -1,0 +1,33 @@
+site,device,ip,type
+Branch-A,Gateway,10.0.1.1,router
+Branch-A,RM Server (VPN),10.99.0.1,server
+Branch-B,Gateway,10.0.2.1,router
+Branch-B,RM Server (VPN),10.99.0.2,server
+Branch-C,Gateway,10.0.3.1,router
+Branch-C,RM Server (VPN),10.99.0.3,server
+Branch-D,Gateway,10.0.4.1,router
+Branch-D,RM Server (VPN),10.99.0.4,server
+Branch-E,Gateway,10.0.5.1,router
+Branch-E,RM Server (VPN),10.99.0.5,server
+Branch-F,Gateway,10.0.6.1,router
+Branch-F,RM Server (VPN),10.99.0.6,server
+Branch-G,Gateway,10.0.7.1,router
+Branch-G,RM Server (VPN),10.99.0.7,server
+Branch-H,Gateway,10.0.8.1,router
+Branch-H,RM Server (VPN),10.99.0.8,server
+Branch-I,Gateway,10.0.9.1,router
+Branch-I,RM Server (VPN),10.99.0.9,server
+Branch-J,Gateway,10.0.10.1,router
+Branch-J,RM Server (VPN),10.99.0.10,server
+Branch-K,Gateway,10.0.11.1,router
+Branch-K,RM Server (VPN),10.99.0.11,server
+Branch-L,Gateway,10.0.12.1,router
+Branch-L,RM Server (VPN),10.99.0.12,server
+Branch-M,Gateway,10.0.13.1,router
+Branch-M,RM Server (VPN),10.99.0.13,server
+Branch-N,Gateway,10.0.14.1,router
+Branch-N,RM Server (VPN),10.99.0.14,server
+Branch-O,Gateway,10.0.15.1,router
+Branch-O,RM Server (VPN),10.99.0.15,server
+Branch-P,Gateway,10.0.16.1,router
+Branch-P,RM Server (VPN),10.99.0.16,server
