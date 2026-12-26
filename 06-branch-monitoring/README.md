@@ -73,13 +73,36 @@ The script applies the VPN settings to any IP inside `VPN_NET`
   failing fan stopped at the BIOS "press F1" prompt. It stayed down until
   someone pressed the key on site.
 
-## Results (1 week)
+## Results (first 2 weeks)
 
 | Metric | Value |
 |---|---|
-| Outages detected | TODO |
-| Average detection time | TODO |
-| Most unstable branch | TODO |
+| Branch outages of 5 minutes or more | about 60 |
+| Time to flag an outage | about 3 minutes (set by the retry settings above) |
+| Longest single outage | about 34 hours: HQ link down while the branch still had internet |
+| Times many branches lost the HQ link at once | 10 (6 or more sites each time) |
+
+The counts leave out times when the monitoring PC itself was off or changed
+network. It runs on a laptop, so there are gaps in the data.
+
+## What the data showed
+
+**1. "The branches are down" was really one line at HQ.**
+Ten or more sites lost their HQ link in the same few minutes, twice in one
+week, while HQ and the branches still had internet. That ruled out the
+branches. Both times, the HQ line that carries the VPN had run out of prepaid credit.
+*Proposed fix:* auto-renew that line, and add a second VPN path.
+
+**2. One branch dropped every 12 hours.**
+It looked like random faults and was treated as separate problems. Listing
+every drop showed a pattern: offline at about 12:03 and 00:03, usually for 20 to 30
+minutes. That points to something on a schedule, not a bad line.
+*Status:* cause still being checked on site.
+
+**3. The monitor itself can lie.**
+When the laptop changed network, every branch looked down at once. The fix is
+to check the HQ gateway and an outside address (8.8.8.8) first: if either one
+dropped too, the problem is on my side, not at the branches.
 
 ## Files
 
@@ -87,7 +110,6 @@ The script applies the VPN settings to any IP inside `VPN_NET`
 |---|---|
 | `import_monitors.py` | Creates groups + ping monitors from the CSV |
 | `devices.example.csv` | Example device list (fake data) |
-| `screenshots/` | Dashboard screenshots (blurred) |
 
 CSV format: `site,device,ip,type` where `type` is `router`, `nvr`, `pos` or
 `server`. Rows containing `TODO` are skipped.
