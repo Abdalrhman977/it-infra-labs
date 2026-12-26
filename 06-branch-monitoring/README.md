@@ -101,8 +101,10 @@ branches. Both times, the HQ line that carries the VPN had run out of prepaid cr
 **2. One branch dropped every 12 hours.**
 It looked like random faults and was treated as separate problems. Listing
 every drop showed a pattern: offline at about 12:03 and 00:03, usually for 20 to 30
-minutes. That points to something on a schedule, not a bad line.
-*Status:* cause still being checked on site.
+minutes. Real faults are random, so I asked what happens there at 12 o'clock.
+The branch has no mains electricity. It runs on a generator, which is stopped
+and refilled every 12 hours.
+*Proposed fix:* a UPS that keeps the router and the server on during the refill.
 
 **3. The monitor itself can lie.**
 When the laptop changed network, every branch looked down at once. The fix is
