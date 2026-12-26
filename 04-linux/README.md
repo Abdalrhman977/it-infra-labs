@@ -3,7 +3,7 @@
 Ubuntu Server VM in VMware Workstation (home lab, not production).
 
 ## Goal
-Log in with SSH keys only, give one team a shared folder that other users can't open, and run a web server behind a firewall that allows only SSH and HTTP.
+Log in with SSH keys only, give one team a shared folder that other users can't open, run a web server behind a firewall that allows only SSH and HTTP, and back it all up daily.
 
 ## Environment
 
@@ -63,6 +63,22 @@ SSH is allowed before `ufw enable`, otherwise the firewall would block new SSH c
 
 `sudo ss -tulpn` shows what is listening: `sshd` on 22 and `nginx` on 80. DNS (`systemd-resolve`, 53) and time sync (`chronyd`, 323) listen on loopback only.
 
+## 4. Daily backup with cron
+[`scripts/lab-backup.sh`](scripts/lab-backup.sh) packs `/srv/sales`, `/etc/nginx` and `/var/www/html` into a dated `.tar.gz`, checks that the archive can be read, keeps the newest 7 and logs `OK` or `FAILED` to `/var/log/lab-backup.log`.
+
+`/etc/cron.d/lab-backup` (every day at 14:00):
+```
+0 14 * * * root /usr/local/sbin/lab-backup.sh
+```
+
+Restore one file from the latest backup:
+```bash
+LATEST=$(sudo ls -1r /var/backups/lab | head -1)
+sudo tar -xzpf /var/backups/lab/$LATEST -C / srv/sales/day4.txt
+```
+
+**Limitation:** the backups are on the same disk as the data, so they protect against a deleted file or a bad config, not a dead disk. A real setup needs a copy on another machine and one off-site.
+
 ## Verification
 
 | Test | Expected | Result | Screenshot |
@@ -75,6 +91,10 @@ SSH is allowed before `ufw enable`, otherwise the firewall would block new SSH c
 | Open `http://192.168.189.133` from Windows | Custom page loads | Pass | [06-nginx-page.png](screenshots/06-nginx-page.png) |
 | `ufw status verbose` | Deny incoming, allow 22 and 80 | Pass | [07-ufw-status.png](screenshots/07-ufw-status.png) |
 | `ss -tulpn` | `sshd` on 22, `nginx` on 80 | Pass | [08-listening-ports.png](screenshots/08-listening-ports.png) |
+| Run the backup 9 times | Only the newest 7 stay | Pass | [12-backup-keeps-7.png](screenshots/12-backup-keeps-7.png) |
+| Delete a file, restore it from the backup | Same content, owner and group | Pass | [13-restore-test.png](screenshots/13-restore-test.png) |
+| Run the backup with a source folder missing | `FAILED` in the log | Pass | [14-backup-failure-logged.png](screenshots/14-backup-failure-logged.png) |
+| cron set to every minute as a test | New `OK` line each minute | Pass | [15-cron-runs.png](screenshots/15-cron-runs.png) |
 
 ## Break and fix: nginx won't start
 I removed one `;` from the nginx config on purpose, then found the fault from the logs.
@@ -89,3 +109,5 @@ I removed one `;` from the nginx config on purpose, then found the fault from th
 ## Lessons
 - Run `sudo nginx -t && sudo systemctl restart nginx`. The restart only happens if the config is valid, so a typo doesn't take the site down.
 - The line number in the error can be one line after the real mistake.
+- A backup only counts once a restore has been tested.
+- Check the server time zone before scheduling. The VM was on UTC, so I set it to `Africa/Cairo` first.

@@ -12,7 +12,7 @@ Hands-on labs for Windows Server, Active Directory, networking, Linux and Azure,
 | 01 | [Active Directory](01-ad-lab/) | Domain controller, DNS, OUs, users/groups, client join, DHCP, file shares, PowerShell automation, GPOs, FSRM quotas, backup, second DC, DHCP failover | ✅ Weeks 1-3 done |
 | 02 | [Networking](02-network-lab/) | Subnetting, VLANs, routing | 🗓️ Planned |
 | 03 | [Wireshark](03-wireshark/) | Capturing and reading DHCP, DNS, TCP and TLS traffic, HTTP vs HTTPS, display filter cheat sheet | 🚧 Home-network captures done, AD lab captures next |
-| 04 | [Linux](04-linux/) | Users, permissions, services, SSH | 🗓️ Planned |
+| 04 | [Linux](04-linux/) | SSH key-only login, users and setgid shares, nginx, ufw, log troubleshooting, Bash backup with cron | ✅ Done |
 | 05 | [Azure notes](05-azure-notes/) | Entra ID, VMs, virtual networks | 🗓️ Planned |
 | 06 | [Branch monitoring](06-branch-monitoring/) | Real deployment (anonymized): Uptime Kuma on one PC, Python CSV import, 2 monitors per branch (gateway + RM server over VPN) to pinpoint the cause | 🚧 Running, collecting 1 week of results |
 | - | [scripts](scripts/) | PowerShell automation used in the labs | ✅ |
@@ -32,6 +32,8 @@ Hands-on labs for Windows Server, Active Directory, networking, Linux and Azure,
 - **Failover test**: with DC01 down, the client logged on via DC02 and got its DHCP lease from DC02 (hot-standby failover)
 - **Troubleshooting documented** for every week (e.g. NTFS vs share permission conflict, dcdiag DNS timeouts after boot, wrong client DNS)
 - **Wireshark packet analysis** on the home network: DHCP Discover/Offer/Request/ACK, a DNS AAAA lookup and the TCP three-way handshake, plus an HTTP vs HTTPS comparison (HTTP readable in full, HTTPS showing only the server and SNI) and a 15-filter cheat sheet
+- **Ubuntu Server**: SSH key-only login, nginx behind `ufw`, a setgid team share, and a Bash backup run by cron (keeps 7 copies, restore tested)
+- **nginx outage** caused on purpose, then traced to a missing `;` with `journalctl` and `nginx -t`
 
 ## Lab topology
 
@@ -52,6 +54,7 @@ DC01 also has a NAT adapter for internet updates. Details: [01-ad-lab](01-ad-lab
 `Active Directory` `Windows Server 2022` `DNS` `DHCP failover` `Group Policy` `FSRM`
 `NTFS / share permissions` `Backup / Recycle Bin` `repadmin / dcdiag` `PowerShell`
 `Wireshark` `TCP/IP` `TLS / HTTPS`
+`Linux (Ubuntu Server)` `SSH` `nginx` `ufw` `Bash` `cron`
 `VMware Workstation` `Troubleshooting` `Technical documentation`
 
 ## How each lab is documented
@@ -75,5 +78,5 @@ The Wireshark lab is a capture write-up instead: a table of captures with screen
 - [ ] Networking lab
 - [x] Wireshark: home-network captures (DHCP, DNS, TCP, TLS), HTTP vs HTTPS, filter cheat sheet
 - [ ] Wireshark captures of the AD lab traffic (DHCP DORA, DNS SRV lookups, Kerberos)
-- [ ] Linux lab
+- [x] Linux lab: SSH hardening, permissions, nginx, ufw, backup script with cron
 - [ ] Azure: extend the lab with Entra ID
