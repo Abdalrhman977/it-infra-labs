@@ -85,6 +85,11 @@ The script applies the VPN settings to any IP inside `VPN_NET`
 The counts leave out times when the monitoring PC itself was off or changed
 network. It runs on a laptop, so there are gaps in the data.
 
+![Uptime Kuma dashboard with branch names replaced](screenshots/dashboard.png)
+
+*Branch names and IPs are replaced. The factory shows red because its firewall
+now blocks ping, not because it is down.*
+
 ## What the data showed
 
 **1. "The branches are down" was really one line at HQ.**
@@ -110,6 +115,7 @@ dropped too, the problem is on my side, not at the branches.
 |---|---|
 | `import_monitors.py` | Creates groups + ping monitors from the CSV |
 | `devices.example.csv` | Example device list (fake data) |
+| `screenshots/` | Dashboard screenshot, names and IPs replaced |
 
 CSV format: `site,device,ip,type` where `type` is `router`, `nvr`, `pos` or
 `server`. Rows containing `TODO` are skipped.
